@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identiti Multi Speciality Dental Centre | Dr. Iti's Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        sky: {
+                            50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD',
+                            300: '#7DD3FC', 400: '#38BDF8', 500: '#0EA5E9',
+                            600: '#0284C7', 700: '#0369A1', 800: '#075985',
+                            900: '#0C4A6E', 950: '#082F49'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: #0F172A; overflow-x: hidden; }
+
+        .marquee-track { display: flex; width: max-content; animation: marquee 25s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .glass { background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.25); }
+        .glass-light { background: rgba(255,255,255,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.5); }
+        .glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(224,242,254,0.6); }
+
+        .header-scrolled { background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; box-shadow: 0 4px 30px rgba(0,0,0,0.08) !important; }
+        .header-scrolled .nav-link { color: #075985 !important; }
+        .header-scrolled .nav-link:hover { color: #0EA5E9 !important; }
+        .header-scrolled .logo-text { color: #075985 !important; }
+        .header-scrolled .logo-sub { color: #0284C7 !important; }
+        .header-scrolled .book-btn { background: #0EA5E9 !important; color: #fff !important; }
+        .header-scrolled .menu-line { background: #075985 !important; }
+
+        .ken-burns { animation: kenburns 20s ease-in-out infinite alternate; }
+        @keyframes kenburns { 0% { transform: scale(1) translate(0,0); } 100% { transform: scale(1.12) translate(-1.5%,-1%); } }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        .treatment-card { transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
+        .treatment-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(14,165,233,0.15); }
+        .treatment-card:hover .treat-icon { background: #0EA5E9; color: #fff; transform: scale(1.1); }
+        .treat-icon { transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
+
+        .testimonial-track { display: flex; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+
+        .pricing-card { transition: all 0.4s ease; }
+        .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 25px 60px rgba(14,165,233,0.18); }
+        .pricing-featured { border: 2px solid #0EA5E9; position: relative; }
+
+        .masonry { columns: 3; column-gap: 16px; }
+        .masonry-item { break-inside: avoid; margin-bottom: 16px; }
+        @media (max-width: 768px) { .masonry { columns: 2; } }
+        @media (max-width: 480px) { .masonry { columns: 1; } }
+
+        .float-pulse { animation: floatPulse 2s ease-in-out infinite; }
+        @keyframes floatPulse { 0%,100% { box-shadow: 0 4px 20px rgba(14,165,233,0.4); } 50% { box-shadow: 0 4px 30px rgba(14,165,233,0.7); } }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .enquiry-panel { transform: translateX(-100%); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .enquiry-panel.open { transform: translateX(0); }
+
+        .insta-item { overflow: hidden; }
+        .insta-item img { transition: transform 0.6s ease; }
+        .insta-item:hover img { transform: scale(1.08); }
+        .insta-overlay { opacity: 0; transition: opacity 0.3s ease; }
+        .insta-item:hover .insta-overlay { opacity: 1; }
+
+        .blog-card:hover .blog-img { transform: scale(1.05); }
+        .blog-img { transition: transform 0.6s ease; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F0F9FF; }
+        ::-webkit-scrollbar-thumb { background: #7DD3FC; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+
+        .social-float { transition: all 0.3s ease; }
+        .social-float:hover { transform: scale(1.15) translateY(-2px); }
+
+        .social-icon-svg { width: 18px; height: 18px; fill: currentColor; }
+        .social-icon-svg-sm { width: 14px; height: 14px; fill: currentColor; }
+        .social-icon-svg-lg { width: 20px; height: 20px; fill: currentColor; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- ========== TOP MARQUEE BAR ========== -->
+    <div class="bg-sky-600 text-white py-2 overflow-hidden relative z-50">
+        <div class="marquee-track">
+            <span class="flex items-center gap-8 text-xs font-medium tracking-wide whitespace-nowrap px-4">
+                <span>✦ Book Your Appointment Today</span>
+                <span>✦ 0% EMI Options Available</span>
+                <span>✦ Award Winning Care</span>
+                <span>✦ Free Consultation on Select Treatments</span>
+                <span>✦ 15+ Years of Trust</span>
+                <span>✦ Located at Red Hills, Hyderabad</span>
+                <span>✦ Book Your Appointment Today</span>
+                <span>✦ 0% EMI Options Available</span>
+                <span>✦ Award Winning Care</span>
+                <span>✦ Free Consultation on Select Treatments</span>
+                <span>✦ 15+ Years of Trust</span>
+                <span>✦ Located at Red Hills, Hyderabad</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ========== STICKY HEADER ========== -->
+    <header id="mainHeader" class="fixed left-0 w-full z-40 transition-all duration-500" style="top:32px;">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between py-4 rounded-2xl px-6 transition-all duration-500" id="headerInner">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-display font-bold text-lg">I</span>
+                    </div>
+                    <div>
+                        <span class="logo-text font-display font-bold text-lg text-white transition-colors duration-500 leading-tight block">Identiti</span>
+                        <span class="logo-sub text-[10px] text-sky-200 uppercase tracking-[0.2em] transition-colors duration-500 block">Dental Centre</span>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-white text-sm font-medium tracking-wide hover:text-sky-200 transition-colors">Home</a>
+                    <a href="#treatments" class="nav-link text-white text-sm font-medium tracking-wide hover:text-sky-200 transition-colors">Treatments</a>
+                    <a href="#about" class="nav-link text-white text-sm font-medium tracking-wide hover:text-sky-200 transition-colors">About</a>
+                    <a href="#gallery" class="nav-link text-white text-sm font-medium tracking-wide hover:text-sky-200 transition-colors">Gallery</a>
+                    <a href="#pricing" class="nav-link text-white text-sm font-medium tracking-wide hover:text-sky-200 transition-colors">Pricing</a>
+                    <a href="#testimonials" class="nav-link text-white text-sm font-medium tracking-wide hover:text-sky-200 transition-colors">Reviews</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="#enquiry" onclick="openEnquiry(event)" class="book-btn hidden sm:inline-flex items-center gap-2 bg-white text-sky-700 px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-sky-50 transition-all duration-300 shadow-lg">
+                        Book Appointment
+                    </a>
+                    <button id="menuToggle" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+                        <span class="menu-line w-6 h-0.5 bg-white transition-all duration-300 rounded"></span>
+                        <span class="menu-line w-4 h-0.5 bg-white transition-all duration-300 rounded"></span>
+                        <span class="menu-line w-6 h-0.5 bg-white transition-all duration-300 rounded"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU OVERLAY ========== -->
+    <div id="mobileOverlay" class="mobile-overlay fixed inset-0 bg-black/50 z-50" onclick="closeMobileMenu()"></div>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-[80%] max-w-md bg-white z-50 flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-sky-100">
+            <span class="font-display font-bold text-xl text-sky-800">Menu</span>
+            <button onclick="closeMobileMenu()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-sky-50 transition">
+                <i data-lucide="x" class="w-5 h-5 text-sky-800"></i>
+            </button>
+        </div>
+        <nav class="flex-1 flex flex-col p-6 gap-1">
+            <a href="#home" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">Home</a>
+            <a href="#treatments" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">Treatments</a>
+            <a href="#about" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">About</a>
+            <a href="#gallery" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">Gallery</a>
+            <a href="#pricing" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">Pricing</a>
+            <a href="#testimonials" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">Reviews</a>
+            <a href="#blog" onclick="closeMobileMenu()" class="py-3 px-4 text-lg font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition">Blog</a>
+        </nav>
+        <div class="p-6 border-t border-sky-100">
+            <a href="#enquiry" onclick="openEnquiry(event);closeMobileMenu();" class="block text-center bg-sky-500 text-white py-3.5 rounded-xl font-semibold hover:bg-sky-600 transition">Book Appointment</a>
+            <div class="flex items-center justify-center gap-4 mt-5">
+                <!-- Instagram -->
+                <a href="#" class="w-10 h-10 rounded-full bg-sky-50 flex items-center justify-center text-sky-600 hover:bg-gradient-to-br hover:from-purple-500 hover:via-pink-500 hover:to-orange-400 hover:text-white transition-all">
+                    <svg class="social-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <!-- Facebook -->
+                <a href="#" class="w-10 h-10 rounded-full bg-sky-50 flex items-center justify-center text-sky-600 hover:bg-blue-600 hover:text-white transition-all">
+                    <svg class="social-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <!-- YouTube -->
+                <a href="#" class="w-10 h-10 rounded-full bg-sky-50 flex items-center justify-center text-sky-600 hover:bg-red-600 hover:text-white transition-all">
+                    <svg class="social-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&h=1080&fit=crop&q=80" alt="Modern Dental Studio" class="w-full h-full object-cover ken-burns">
+            <div class="absolute inset-0 bg-gradient-to-r from-sky-950/85 via-sky-900/70 to-sky-800/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-sky-950/60 via-transparent to-sky-900/30"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                        <span class="text-sky-100 text-xs font-medium tracking-wider uppercase">Now Accepting New Patients</span>
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1] mb-6">
+                        Redefining Your Smile with
+                        <span class="text-sky-300 italic">Precision</span> Care
+                    </h1>
+                    <p class="text-sky-200/80 text-base sm:text-lg font-light leading-relaxed max-w-lg mb-8">
+                        Experience world-class dentistry at Identiti Multi Speciality Dental Centre. Where science meets artistry for your perfect smile.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#gallery" class="inline-flex items-center gap-2 bg-white text-sky-800 px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-sky-50 transition-all shadow-xl hover:shadow-2xl">
+                            View Our Results
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#about" class="inline-flex items-center gap-2 glass text-white px-7 py-3.5 rounded-full font-medium text-sm hover:bg-white/20 transition-all">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            Our Story
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-6 mt-10">
+                        <div class="flex -space-x-2">
+                            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=80&h=80&fit=crop&crop=face" class="w-9 h-9 rounded-full border-2 border-white object-cover" alt="Patient">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" class="w-9 h-9 rounded-full border-2 border-white object-cover" alt="Patient">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" class="w-9 h-9 rounded-full border-2 border-white object-cover" alt="Patient">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" class="w-9 h-9 rounded-full border-2 border-white object-cover" alt="Patient">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            </div>
+                            <p class="text-sky-200/60 text-xs mt-0.5">4.9/5 from 2,000+ reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2 hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-sky-400/20 rounded-3xl blur-2xl"></div>
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                            <img src="hero.webp" alt="Wedding Smile Makeover - Bride" class="w-full h-[520px] object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <span class="inline-block glass text-white text-[10px] uppercase tracking-[0.2em] font-medium px-3 py-1.5 rounded-full mb-2">✦ Signature Service</span>
+                                <h3 class="font-display text-2xl font-bold text-white">Wedding Smile Makeover</h3>
+                                <p class="text-white/70 text-sm mt-1">Look your absolute best on your special day</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-4 shadow-xl">
+                            <div class="text-center">
+                                <span class="text-3xl font-bold text-sky-600">500+</span>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Smile Makeovers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-sky-300/60 text-[10px] uppercase tracking-widest">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-sky-300/60"></i>
+        </div>
+    </section>
+
+    <!-- ========== STATS / TRUST BAR ========== -->
+    <section class="relative -mt-16 z-20 max-w-6xl mx-auto px-6">
+        <div class="glass-card rounded-2xl shadow-xl p-2">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                <div class="text-center py-6 px-4 reveal">
+                    <div class="text-3xl sm:text-4xl font-bold text-sky-600 font-display">10k<span class="text-sky-400">+</span></div>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1 font-medium">Happy Patients</p>
+                </div>
+                <div class="text-center py-6 px-4 bg-sky-50/50 rounded-xl reveal reveal-delay-1">
+                    <div class="text-3xl sm:text-4xl font-bold text-sky-600 font-display">15<span class="text-sky-400">+</span></div>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1 font-medium">Years Experience</p>
+                </div>
+                <div class="text-center py-6 px-4 reveal reveal-delay-2">
+                    <div class="text-3xl sm:text-4xl font-bold text-sky-600 font-display">20<span class="text-sky-400">+</span></div>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1 font-medium">Modern Tech Equipment</p>
+                </div>
+                <div class="text-center py-6 px-4 bg-sky-50/50 rounded-xl reveal reveal-delay-3">
+                    <div class="text-3xl sm:text-4xl font-bold text-sky-600 font-display">4.9</div>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1 font-medium">Google Rating ⭐</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <div class="absolute -bottom-6 -left-6 w-full h-full bg-sky-100 rounded-3xl"></div>
+                        <img src="about.webp" alt="Dr. Itishree Pradhan - Female Dentist" class="relative rounded-3xl w-full h-[500px] object-cover shadow-xl">
+                        <div class="absolute bottom-6 left-6 bg-sky-600 text-white px-5 py-3 rounded-xl shadow-lg">
+                            <span class="text-[10px] uppercase tracking-widest opacity-80 block">Founder & Director</span>
+                            <span class="font-display font-semibold text-lg">Dr. Itishree Pradhan</span>
+                        </div>
+                        <div class="absolute top-6 right-6 bg-white rounded-2xl p-4 shadow-lg text-center">
+                            <span class="text-2xl font-bold text-sky-600 block">15+</span>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-wider">Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2">
+                    <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">About Identiti</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-6">
+                        A Legacy of
+                        <span class="text-sky-500 italic"> Excellence</span> in Dentistry
+                    </h2>
+                    <p class="text-slate-500 font-light leading-relaxed mb-6">
+                        Founded by Dr. Itishree Pradhan, Identiti Multi Speciality Dental Centre has been at the forefront of advanced dental care in Hyderabad for over 15 years. Our state-of-the-art facility at Red Hills combines cutting-edge technology with a warm, patient-first approach.
+                    </p>
+                    <p class="text-slate-500 font-light leading-relaxed mb-8">
+                        We believe every smile tells a story — and ours is one of precision, passion, and unwavering commitment to helping you achieve the confident, radiant smile you deserve.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-800">ISO Certified</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Highest safety standards</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-800">Painless Procedures</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Comfort-first approach</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-800">0% EMI Available</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Flexible payment plans</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sky-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-800">Multi-Speciality</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">All treatments under one roof</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#treatments" class="inline-flex items-center gap-2 bg-sky-600 text-white px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-sky-700 transition-all shadow-lg hover:shadow-xl">
+                        Explore Treatments
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CORE TREATMENTS ========== -->
+    <section id="treatments" class="py-24 bg-sky-50/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">Our Specialities</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-4">
+                    Comprehensive <span class="text-sky-500 italic">Dental</span> Care
+                </h2>
+                <p class="text-slate-500 font-light">From routine checkups to complete smile transformations, we offer a full spectrum of dental services.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="treatment-card glass-card rounded-2xl overflow-hidden reveal">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&h=350&fit=crop" alt="Orthodontics Braces Treatment" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="treat-icon w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-4 -mt-12 relative z-10 shadow-md">
+                            <i data-lucide="align-center" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Orthodontics</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">Invisible aligners, ceramic braces, and metal braces for perfectly aligned teeth.</p>
+                        <a href="#" class="inline-flex items-center gap-1 text-sky-600 text-sm font-semibold hover:gap-2 transition-all">Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+                <div class="treatment-card glass-card rounded-2xl overflow-hidden reveal reveal-delay-1">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=350&fit=crop" alt="Dental Implants Surgery" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="treat-icon w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-4 -mt-12 relative z-10 shadow-md">
+                            <i data-lucide="circle-dot" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Dental Implants</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">Permanent, natural-looking tooth replacement with titanium implants and crowns.</p>
+                        <a href="#" class="inline-flex items-center gap-1 text-sky-600 text-sm font-semibold hover:gap-2 transition-all">Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+                <div class="treatment-card glass-card rounded-2xl overflow-hidden reveal reveal-delay-2">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=600&h=350&fit=crop" alt="Smile Makeover Veneers" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="treat-icon w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-4 -mt-12 relative z-10 shadow-md">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Smile Makeovers</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">Complete smile transformations with veneers, bonding, whitening & gum contouring.</p>
+                        <a href="#" class="inline-flex items-center gap-1 text-sky-600 text-sm font-semibold hover:gap-2 transition-all">Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+                <div class="treatment-card glass-card rounded-2xl overflow-hidden reveal">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=350&fit=crop" alt="General Dentistry Checkup" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="treat-icon w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-4 -mt-12 relative z-10 shadow-md">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">General Dentistry</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">Cleanings, fillings, root canals, and preventive care for the whole family.</p>
+                        <a href="#" class="inline-flex items-center gap-1 text-sky-600 text-sm font-semibold hover:gap-2 transition-all">Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+                <div class="treatment-card glass-card rounded-2xl overflow-hidden reveal reveal-delay-1">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&h=350&fit=crop" alt="Professional Teeth Whitening" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="treat-icon w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-4 -mt-12 relative z-10 shadow-md">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Teeth Whitening</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">Professional in-office and take-home whitening for a brighter, dazzling smile.</p>
+                        <a href="#" class="inline-flex items-center gap-1 text-sky-600 text-sm font-semibold hover:gap-2 transition-all">Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+                <div class="treatment-card glass-card rounded-2xl overflow-hidden reveal reveal-delay-2">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&h=350&fit=crop" alt="Pediatric Dentistry for Children" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="treat-icon w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-4 -mt-12 relative z-10 shadow-md">
+                            <i data-lucide="baby" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Pediatric Dentistry</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">Gentle, fun dental care designed specifically for children and teenagers.</p>
+                        <a href="#" class="inline-flex items-center gap-1 text-sky-600 text-sm font-semibold hover:gap-2 transition-all">Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WEDDING SMILE GALLERY ========== -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">Before & After</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-4">
+                    The <span class="text-sky-500 italic">Wedding Smile</span> Gallery
+                </h2>
+                <p class="text-slate-500 font-light">Real transformations. Real confidence. See how we've helped hundreds of brides and grooms achieve their dream smile.</p>
+            </div>
+
+            <div class="masonry reveal">
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=600&h=700&fit=crop&crop=top" alt="Smile Makeover - Veneers Result" class="w-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+                        <div>
+                            <span class="text-sky-300 text-xs uppercase tracking-wider">Veneers + Whitening</span>
+                            <h4 class="text-white font-semibold">Complete Smile Design</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&h=450&fit=crop" alt="Invisible Aligners Result" class="w-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+                        <div>
+                            <span class="text-sky-300 text-xs uppercase tracking-wider">Aligners</span>
+                            <h4 class="text-white font-semibold">Invisible Braces Result</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=550&fit=crop" alt="Dental Implants Before After" class="w-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+                        <div>
+                            <span class="text-sky-300 text-xs uppercase tracking-wider">Implants</span>
+                            <h4 class="text-white font-semibold">Full Mouth Rehabilitation</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1595787142240-a1bb1f230904?w=600&h=800&fit=crop&crop=top" alt="Bride Wedding Smile Package" class="w-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+                        <div>
+                            <span class="text-sky-300 text-xs uppercase tracking-wider">Bride Makeover</span>
+                            <h4 class="text-white font-semibold">Wedding Smile Package</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&h=500&fit=crop" alt="Professional Teeth Whitening Result" class="w-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+                        <div>
+                            <span class="text-sky-300 text-xs uppercase tracking-wider">Whitening</span>
+                            <h4 class="text-white font-semibold">Professional Bleaching</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=650&fit=crop" alt="Cosmetic Dentistry Transformation" class="w-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+                        <div>
+                            <span class="text-sky-300 text-xs uppercase tracking-wider">Cosmetic</span>
+                            <h4 class="text-white font-semibold">Gum Contouring + Bonding</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section id="testimonials" class="py-24 bg-sky-50/50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">Patient Stories</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                        What Our <span class="text-sky-500 italic">Patients</span> Say
+                    </h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="slideTestimonial(-1)" class="w-11 h-11 rounded-full border border-sky-200 flex items-center justify-center text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="slideTestimonial(1)" class="w-11 h-11 rounded-full border border-sky-200 flex items-center justify-center text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-all">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl reveal">
+                <div id="testimonialTrack" class="testimonial-track">
+                    <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sky-100/50 h-full">
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm font-light leading-relaxed mb-6">"I got my wedding smile done here and the results were beyond my expectations. Dr. Iti and her team are incredibly skilled and caring. My photos turned out amazing!"</p>
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Priya Sharma">
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-800">Priya Sharma</h4>
+                                    <p class="text-xs text-slate-400">Smile Makeover Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sky-100/50 h-full">
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm font-light leading-relaxed mb-6">"Was terrified of dentists my whole life. Identiti changed that completely. The painless root canal experience was unbelievable. Highly recommend!"</p>
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Rahul Verma">
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-800">Rahul Verma</h4>
+                                    <p class="text-xs text-slate-400">Root Canal Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sky-100/50 h-full">
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm font-light leading-relaxed mb-6">"Got my dental implants done at Identiti. The entire process was smooth, transparent, and the 0% EMI option was a huge help. Feels like my natural teeth!"</p>
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Anita Reddy">
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-800">Anita Reddy</h4>
+                                    <p class="text-xs text-slate-400">Implant Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sky-100/50 h-full">
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm font-light leading-relaxed mb-6">"My daughter used to cry at the thought of going to a dentist. The pediatric team here made her actually look forward to her visits. Magical place!"</p>
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=96&h=96&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Swati Kulkarni">
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-800">Swati Kulkarni</h4>
+                                    <p class="text-xs text-slate-400">Parent Review</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sky-100/50 h-full">
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm font-light leading-relaxed mb-6">"Completed my invisible aligner treatment in 8 months. The results are stunning — nobody even noticed I was wearing them! Thank you Dr. Iti!"</p>
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=96&h=96&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Vikram Malhotra">
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-800">Vikram Malhotra</h4>
+                                    <p class="text-xs text-slate-400">Aligners Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING SECTION ========== -->
+    <section id="pricing" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">Transparent Pricing</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-4">
+                    Packages & <span class="text-sky-500 italic">Pricing</span>
+                </h2>
+                <p class="text-slate-500 font-light">No hidden costs. Choose from our curated dental care packages designed for every need and budget.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="pricing-card glass-card rounded-2xl p-8 reveal">
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-sky-100 text-sky-700 text-[10px] uppercase tracking-widest font-semibold px-3 py-1.5 rounded-full mb-4">Essential</span>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Basic Care</h3>
+                        <div class="mt-4"><span class="text-4xl font-bold text-sky-600">₹999</span><span class="text-slate-400 text-sm">/session</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Dental Cleaning & Polishing</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Complete Oral Examination</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Digital X-Ray</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Personalized Treatment Plan</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="x-circle" class="w-4 h-4 flex-shrink-0"></i>Whitening</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="x-circle" class="w-4 h-4 flex-shrink-0"></i>Follow-up Session</li>
+                    </ul>
+                    <a href="#enquiry" onclick="openEnquiry(event)" class="block text-center border-2 border-sky-200 text-sky-700 py-3 rounded-xl font-semibold text-sm hover:bg-sky-50 transition-all">Get Started</a>
+                </div>
+
+                <div class="pricing-card pricing-featured glass-card rounded-2xl p-8 reveal reveal-delay-1 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-600 text-white text-[10px] uppercase tracking-widest font-semibold px-4 py-1.5 rounded-full">Most Popular</div>
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-sky-600 text-white text-[10px] uppercase tracking-widest font-semibold px-3 py-1.5 rounded-full mb-4">Premium</span>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Smile Glow</h3>
+                        <div class="mt-4"><span class="text-4xl font-bold text-sky-600">₹4,999</span><span class="text-slate-400 text-sm">/package</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Everything in Basic Care</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Professional Teeth Whitening</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Fluoride Treatment</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>1 Follow-up Session</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Take-home Whitening Kit</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="x-circle" class="w-4 h-4 flex-shrink-0"></i>Veneers</li>
+                    </ul>
+                    <a href="#enquiry" onclick="openEnquiry(event)" class="block text-center bg-sky-600 text-white py-3 rounded-xl font-semibold text-sm hover:bg-sky-700 transition-all shadow-lg">Book Now</a>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-8 reveal reveal-delay-2">
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-sky-100 text-sky-700 text-[10px] uppercase tracking-widest font-semibold px-3 py-1.5 rounded-full mb-4">Luxury</span>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Wedding Smile</h3>
+                        <div class="mt-4"><span class="text-4xl font-bold text-sky-600">₹29,999</span><span class="text-slate-400 text-sm">/package</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Everything in Smile Glow</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>6-8 Porcelain Veneers</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Gum Contouring</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>Digital Smile Design</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>3 Follow-up Sessions</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 flex-shrink-0"></i>0% EMI Available</li>
+                    </ul>
+                    <a href="#enquiry" onclick="openEnquiry(event)" class="block text-center border-2 border-sky-200 text-sky-700 py-3 rounded-xl font-semibold text-sm hover:bg-sky-50 transition-all">Get Started</a>
+                </div>
+            </div>
+            <p class="text-center text-slate-400 text-xs mt-8">* All prices are indicative. Final pricing may vary based on individual consultation. EMI options available on select packages.</p>
+        </div>
+    </section>
+
+    <!-- ========== EVENTS & BLOG ========== -->
+    <section id="blog" class="py-24 bg-sky-50/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">Stay Updated</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-4">
+                    Events & <span class="text-sky-500 italic">Insights</span>
+                </h2>
+                <p class="text-slate-500 font-light">Community workshops, health camps, and expert dental care tips from our team.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="blog-card bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100/50 hover:shadow-lg transition-shadow reveal">
+                    <div class="overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1612277795421-9bc7706a4a34?w=600&h=400&fit=crop" alt="Free Dental Screening Camp" class="blog-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-sky-100 text-sky-700 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full">Event</span>
+                            <span class="text-xs text-slate-400">Jan 15, 2025</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Free Dental Screening Camp</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed">Join us for a complimentary dental check-up camp at our Red Hills centre. Open to all ages.</p>
+                    </div>
+                </div>
+                <div class="blog-card bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100/50 hover:shadow-lg transition-shadow reveal reveal-delay-1">
+                    <div class="overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=600&h=400&fit=crop&crop=top" alt="Wedding Smile Tips" class="blog-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-amber-100 text-amber-700 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full">Blog</span>
+                            <span class="text-xs text-slate-400">Dec 28, 2024</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">5 Tips for Your Perfect Wedding Smile</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed">Planning your wedding? Start your smile journey 6 months early for the best results.</p>
+                    </div>
+                </div>
+                <div class="blog-card bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100/50 hover:shadow-lg transition-shadow reveal reveal-delay-2">
+                    <div class="overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=400&fit=crop" alt="3D Printing in Dentistry" class="blog-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-emerald-100 text-emerald-700 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full">Innovation</span>
+                            <span class="text-xs text-slate-400">Dec 10, 2024</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">3D Printing in Modern Dentistry</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed">How Identiti is leveraging 3D printing for same-day crowns, guides, and surgical precision.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INSTAGRAM FEED ========== -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block text-sky-500 text-xs font-semibold uppercase tracking-[0.2em] mb-4">Follow Us</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-3">@smile_with_iti</h2>
+                <p class="text-slate-500 font-light">Join our community of confident smiles on Instagram.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 reveal">
+                <a href="#" class="insta-item relative rounded-xl overflow-hidden aspect-square">
+                    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=500&h=500&fit=crop" alt="Dental Clinic Interior" class="w-full h-full object-cover">
+                    <div class="insta-overlay absolute inset-0 bg-sky-600/60 flex items-center justify-center">
+                        <svg class="social-icon-svg-lg text-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </div>
+                </a>
+                <a href="#" class="insta-item relative rounded-xl overflow-hidden aspect-square">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=500&h=500&fit=crop" alt="Dental Instruments Close-up" class="w-full h-full object-cover">
+                    <div class="insta-overlay absolute inset-0 bg-sky-600/60 flex items-center justify-center">
+                        <svg class="social-icon-svg-lg text-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </div>
+                </a>
+                <a href="#" class="insta-item relative rounded-xl overflow-hidden aspect-square">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&h=500&fit=crop" alt="Dentist at Work" class="w-full h-full object-cover">
+                    <div class="insta-overlay absolute inset-0 bg-sky-600/60 flex items-center justify-center">
+                        <svg class="social-icon-svg-lg text-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </div>
+                </a>
+                <a href="#" class="insta-item relative rounded-xl overflow-hidden aspect-square">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=500&h=500&fit=crop" alt="Teeth Whitening Treatment" class="w-full h-full object-cover">
+                    <div class="insta-overlay absolute inset-0 bg-sky-600/60 flex items-center justify-center">
+                        <svg class="social-icon-svg-lg text-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <section class="py-20 bg-gradient-to-r from-sky-700 via-sky-600 to-sky-500 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5">Ready to Transform Your Smile?</h2>
+            <p class="text-sky-100 font-light text-lg max-w-2xl mx-auto mb-8">Book a free consultation with Dr. Iti today. Experience the Identiti difference — where every smile is a masterpiece.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#enquiry" onclick="openEnquiry(event)" class="inline-flex items-center gap-2 bg-white text-sky-800 px-8 py-4 rounded-full font-bold text-sm hover:bg-sky-50 transition-all shadow-xl">
+                    Book Free Consultation <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="tel:+919876543210" class="inline-flex items-center gap-2 glass text-white px-8 py-4 rounded-full font-medium text-sm hover:bg-white/20 transition-all">
+                    <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-gradient-to-b from-sky-950 to-sky-950 pt-16 pb-6">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center">
+                            <span class="text-white font-display font-bold text-lg">I</span>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-lg text-white block leading-tight">Identiti</span>
+                            <span class="text-[9px] text-sky-400 uppercase tracking-[0.2em] block">Dental Centre</span>
+                        </div>
+                    </div>
+                    <p class="text-sky-300/60 text-sm font-light leading-relaxed mb-5">Redefining smiles with precision care and artistic excellence since 2009. Your trusted dental partner in Hyderabad.</p>
+                    <div class="flex gap-3">
+                        <!-- Instagram -->
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-sky-300 hover:bg-gradient-to-br hover:from-purple-500 hover:via-pink-500 hover:to-orange-400 hover:text-white transition-all">
+                            <svg class="social-icon-svg-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-sky-300 hover:bg-blue-600 hover:text-white transition-all">
+                            <svg class="social-icon-svg-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-sky-300 hover:bg-red-600 hover:text-white transition-all">
+                            <svg class="social-icon-svg-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <!-- Twitter / X -->
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-sky-300 hover:bg-slate-800 hover:text-white transition-all">
+                            <svg class="social-icon-svg-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-white text-sm mb-5 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sky-300/60 text-sm hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-sky-300/60 text-sm hover:text-white transition-colors">About Dr. Iti</a></li>
+                        <li><a href="#treatments" class="text-sky-300/60 text-sm hover:text-white transition-colors">Treatments</a></li>
+                        <li><a href="#gallery" class="text-sky-300/60 text-sm hover:text-white transition-colors">Smile Gallery</a></li>
+                        <li><a href="#pricing" class="text-sky-300/60 text-sm hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#testimonials" class="text-sky-300/60 text-sm hover:text-white transition-colors">Reviews</a></li>
+                        <li><a href="#blog" class="text-sky-300/60 text-sm hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold text-white text-sm mb-5 uppercase tracking-wider">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-sky-300/60 text-sm">11-6-870/B/2, Red Hills, Hyderabad, Telangana</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                            <a href="tel:+919876543210" class="text-sky-300/60 text-sm hover:text-white transition-colors">+91 98765 43210</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                            <a href="mailto:hello@identitidental.com" class="text-sky-300/60 text-sm hover:text-white transition-colors">hello@identitidental.com</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0"></i>
+                            <div class="text-sky-300/60 text-sm">
+                                <p>Mon – Sat: 9:00 AM – 8:00 PM</p>
+                                <p>Sunday: 10:00 AM – 2:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-semibold text-white text-sm mb-5 uppercase tracking-wider">Newsletter</h4>
+                    <p class="text-sky-300/60 text-sm font-light leading-relaxed mb-4">Get dental tips, exclusive offers, and clinic updates delivered to your inbox.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-3">
+                        <input type="email" required placeholder="Your email address" class="w-full bg-white/10 border border-white/10 text-white placeholder-sky-400/40 text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-sky-400 transition-colors">
+                        <button type="submit" class="w-full bg-sky-500 text-white py-3 rounded-xl font-semibold text-sm hover:bg-sky-400 transition-all flex items-center justify-center gap-2">
+                            Subscribe <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </form>
+                    <div id="newsletterMsg" class="hidden mt-3 text-emerald-400 text-xs font-medium"></div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-sky-400/40 text-xs">© 2025 Identiti Multi Speciality Dental Centre. All rights reserved.</p>
+                <p class="text-sky-400/40 text-xs">Designed by <span class="text-sky-300/60 font-medium">Techyora</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING ENQUIRY BUTTON (Left - Desktop) ========== -->
+    <button onclick="openEnquiry(event)" class="fixed left-4 top-1/2 -translate-y-1/2 z-30 bg-sky-600 text-white px-3 py-4 rounded-2xl shadow-xl float-pulse hover:bg-sky-700 transition-all group hidden md:flex flex-col items-center gap-2" style="writing-mode: vertical-rl; text-orientation: mixed;">
+        <span class="text-xs font-bold uppercase tracking-widest">Enquiry Now</span>
+        <!-- <i data-lucide="message-circle" class="w-5 h-5" style="transform: rotate(90deg);"></i> -->
+    </button>
+
+    <!-- Floating Enquiry (Mobile) -->
+    <button onclick="openEnquiry(event)" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-sky-600 text-white px-6 py-3.5 rounded-full shadow-xl float-pulse hover:bg-sky-700 transition-all flex items-center gap-2 md:hidden font-semibold text-sm">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Enquiry Now
+    </button>
+
+    <!-- ========== ENQUIRY PANEL ========== -->
+    <div id="enquiryOverlay" class="fixed inset-0 bg-black/40 z-50 opacity-0 pointer-events-none transition-opacity duration-400" onclick="closeEnquiry()"></div>
+    <div id="enquiryPanel" class="enquiry-panel fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-sky-100">
+            <div>
+                <h3 class="font-display text-xl font-bold text-slate-900">Book Appointment</h3>
+                <p class="text-xs text-slate-400 mt-0.5">We'll get back to you within 30 minutes</p>
+            </div>
+            <button onclick="closeEnquiry()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-sky-50 transition">
+                <i data-lucide="x" class="w-5 h-5 text-slate-600"></i>
+            </button>
+        </div>
+        <form onsubmit="handleEnquiry(event)" class="flex-1 p-6 space-y-5 overflow-y-auto">
+            <div>
+                <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">Full Name *</label>
+                <input type="text" required placeholder="Enter your name" class="w-full border border-sky-200 text-slate-800 text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition-all">
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">Phone Number *</label>
+                <input type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full border border-sky-200 text-slate-800 text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition-all">
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">Service Needed</label>
+                <select class="w-full border border-sky-200 text-slate-800 text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition-all bg-white">
+                    <option value="">Select a service</option>
+                    <option>General Checkup & Cleaning</option>
+                    <option>Teeth Whitening</option>
+                    <option>Smile Makeover</option>
+                    <option>Wedding Smile Package</option>
+                    <option>Dental Implants</option>
+                    <option>Orthodontics / Aligners</option>
+                    <option>Root Canal</option>
+                    <option>Pediatric Dentistry</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">Preferred Date</label>
+                <input type="date" class="w-full border border-sky-200 text-slate-800 text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition-all">
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">Message (Optional)</label>
+                <textarea rows="3" placeholder="Tell us about your concern..." class="w-full border border-sky-200 text-slate-800 text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition-all resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-sky-600 text-white py-4 rounded-xl font-bold text-sm hover:bg-sky-700 transition-all shadow-lg flex items-center justify-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                Submit Enquiry
+            </button>
+            <div id="enquiryMsg" class="hidden text-center py-3 rounded-xl text-sm font-medium"></div>
+        </form>
+    </div>
+
+    <!-- ========== FLOATING SOCIAL SIDEBAR (Right Bottom) ========== -->
+    <div class="fixed bottom-6 right-4 z-30 flex flex-col gap-2.5 md:bottom-8 md:right-6">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919876543210" target="_blank" class="social-float w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-emerald-600 hover:shadow-xl">
+            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com/smile_with_iti" target="_blank" class="social-float w-12 h-12 bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl">
+            <svg class="social-icon-svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" class="social-float w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-blue-700 hover:shadow-xl">
+            <svg class="social-icon-svg" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+    </div>
+
+    <!-- ========== TOAST NOTIFICATION ========== -->
+    <div id="toast" class="fixed top-24 right-6 z-[60] bg-white border border-sky-200 shadow-xl rounded-xl p-4 flex items-center gap-3 max-w-sm transform translate-x-[120%] transition-transform duration-500">
+        <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check" class="w-5 h-5 text-emerald-600"></i>
+        </div>
+        <div>
+            <h4 class="font-semibold text-sm text-slate-800" id="toastTitle">Success!</h4>
+            <p class="text-xs text-slate-500" id="toastMsg">Your message has been sent.</p>
+        </div>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // Initialize Lucide icons (for non-social icons)
+        lucide.createIcons();
+
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('header-scrolled');
+                header.style.top = '0';
+            } else {
+                header.classList.remove('header-scrolled');
+                header.style.top = '32px';
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ===== ENQUIRY PANEL =====
+        const enquiryPanel = document.getElementById('enquiryPanel');
+        const enquiryOverlay = document.getElementById('enquiryOverlay');
+        function openEnquiry(e) {
+            if (e) e.preventDefault();
+            enquiryPanel.classList.add('open');
+            enquiryOverlay.style.opacity = '1';
+            enquiryOverlay.style.pointerEvents = 'auto';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeEnquiry() {
+            enquiryPanel.classList.remove('open');
+            enquiryOverlay.style.opacity = '0';
+            enquiryOverlay.style.pointerEvents = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // ===== HANDLE ENQUIRY FORM =====
+        function handleEnquiry(e) {
+            e.preventDefault();
+            const msg = document.getElementById('enquiryMsg');
+            msg.className = 'text-center py-3 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700';
+            msg.textContent = '✓ Thank you! We\'ll contact you within 30 minutes.';
+            msg.classList.remove('hidden');
+            e.target.reset();
+            showToast('Enquiry Submitted!', 'Our team will call you shortly.');
+            setTimeout(() => { closeEnquiry(); msg.classList.add('hidden'); }, 3000);
+        }
+
+        // ===== NEWSLETTER =====
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const msg = document.getElementById('newsletterMsg');
+            msg.textContent = '✓ Subscribed successfully!';
+            msg.classList.remove('hidden');
+            e.target.reset();
+            showToast('Subscribed!', 'You\'ll receive our latest updates.');
+            setTimeout(() => msg.classList.add('hidden'), 4000);
+        }
+
+        // ===== TOAST =====
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = message;
+            toast.style.transform = 'translateX(0)';
+            setTimeout(() => { toast.style.transform = 'translateX(120%)'; }, 4000);
+        }
+
+        // ===== TESTIMONIAL SLIDER =====
+        let testimonialIndex = 0;
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        function getVisibleCards() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
+        }
+        function getMaxIndex() {
+            return Math.max(0, testimonialTrack.children.length - getVisibleCards());
+        }
+        function slideTestimonial(dir) {
+            testimonialIndex = Math.max(0, Math.min(getMaxIndex(), testimonialIndex + dir));
+            updateTestimonialPosition();
+        }
+        function updateTestimonialPosition() {
+            const cards = testimonialTrack.children;
+            if (cards.length === 0) return;
+            testimonialTrack.style.transform = `translateX(-${testimonialIndex * cards[0].offsetWidth}px)`;
+        }
+        window.addEventListener('resize', () => {
+            testimonialIndex = Math.min(testimonialIndex, getMaxIndex());
+            updateTestimonialPosition();
+        });
+        setInterval(() => {
+            testimonialIndex = testimonialIndex >= getMaxIndex() ? 0 : testimonialIndex + 1;
+            updateTestimonialPosition();
+        }, 5000);
+
+        // ===== SCROLL REVEAL =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target && this.getAttribute('href') !== '#enquiry') {
+                    e.preventDefault();
+                    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
